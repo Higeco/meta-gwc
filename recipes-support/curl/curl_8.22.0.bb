@@ -8,6 +8,7 @@ BUGTRACKER = "https://github.com/curl/curl/issues"
 SECTION = "console/network"
 LICENSE = "curl"
 LIC_FILES_CHKSUM = "file://COPYING;md5=0515352b285b9c3f66464b135c9c0fdc"
+PR = "r2"
 
 SRC_URI = " \
     https://curl.se/download/${BP}.tar.xz \
@@ -34,7 +35,7 @@ inherit autotools pkgconfig binconfig multilib_header ptest
 COMMON_PACKAGECONFIG = "basic-auth bearer-auth digest-auth ipfs negotiate-auth openssl proxy threaded-resolver verbose zlib"
 
 # HSC specific protocols configuration
-PACKAGECONFIG = "${@bb.utils.filter('DISTRO_FEATURES', 'ipv6', d)} libidn openssl proxy random threaded-resolver verbose zlib ldap ldaps "
+PACKAGECONFIG = "${COMMON_PACKAGECONFIG} ${@bb.utils.filter('DISTRO_FEATURES', 'ipv6', d)} libidn random ldap ldaps "
 # Re-enable NTLM (disabled by default from 8.22.0) to keep compat with previously released version (albeit not sure it is used)
 # NOTE: TLS-RPS was removed from 8.22.0 but highly doubt this was never-ever used
 EXTRA_OECONF:append = " --enable-ntlm"
